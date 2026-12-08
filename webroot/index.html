@@ -550,9 +550,9 @@ html.noanim .hero-wave{animation-play-state:paused!important}
 html[data-theme="light"]{
   --accent:#007AFF; --accent-rgb:0,122,255;
   --bg:#e8ecf3;
-  --surface:rgba(255,255,255,.55);
+  --surface:rgba(255,255,255,.42);
   --surface-solid:#ffffff;
-  --surface2:rgba(255,255,255,.60);
+  --surface2:rgba(255,255,255,.48);
   --ink:#1c1c1e;
   --muted:#636366;
   --muted2:#8e8e93;
@@ -560,7 +560,7 @@ html[data-theme="light"]{
   --line-strong:rgba(255,255,255,.85);
   --shadow:0 8px 32px rgba(31,38,135,.10),0 2px 8px rgba(31,38,135,.06);
   --r:24px;
-  --blur:blur(20px) saturate(1.8);
+  --blur:blur(24px) saturate(1.9) brightness(1.05);
 }
 html[data-theme="dark"]{
   --accent:#0A84FF; --accent-rgb:10,132,255;
@@ -575,28 +575,32 @@ html[data-theme="dark"]{
   --line-strong:rgba(255,255,255,.22);
   --shadow:0 12px 32px rgba(0,0,0,.38),0 2px 8px rgba(0,0,0,.22);
   --r:24px;
-  --blur:blur(20px) saturate(1.8);
+  --blur:blur(24px) saturate(1.9) brightness(1.05);
 }
 
 /* —— 画布：壁纸垫底 + 柔和光晕，网点已去掉 —— */
 html[data-theme="light"] body{
+  /* 磨砂底：奶白底色 + 淡蓝/淡紫/淡粉三团柔光，给玻璃留折射的底纹，拒绝纯白 */
   background:
-    radial-gradient(60% 40% at 50% 0%,rgba(0,122,255,.10),transparent 70%),
-    linear-gradient(180deg,#eef1f6,#dfe5ee);
+    radial-gradient(55% 38% at 18% 0%,rgba(0,122,255,.16),transparent 70%),
+    radial-gradient(48% 36% at 88% 12%,rgba(175,82,222,.12),transparent 70%),
+    radial-gradient(60% 42% at 50% 100%,rgba(255,159,10,.10),transparent 70%),
+    linear-gradient(180deg,#e6ebf2,#d8dfea);
   color:var(--ink);
 }
 html[data-theme="dark"] body{background:#07080a;color:var(--ink)}
 body::before{display:none}
 html[data-theme="light"] #app{
+  /* 磨砂底：白雾只压 18%~30%，壁纸纹路要透出来，玻璃才有东西可折射；再叠一层冷色雾避免刺眼纯白 */
   background:
-    linear-gradient(rgba(255,255,255,.52),rgba(255,255,255,.62)),
+    linear-gradient(180deg,rgba(233,238,246,.20),rgba(222,230,242,.32)),
     url("bg-wallpaper.jpg") center top / cover no-repeat;
   border:0;
   box-shadow:0 40px 120px rgba(31,38,135,.22),0 0 0 1px rgba(255,255,255,.5);
 }
 html[data-theme="dark"] #app{
   background:
-    linear-gradient(rgba(10,12,16,.55),rgba(10,12,16,.72)),
+    linear-gradient(rgba(10,12,16,.42),rgba(10,12,16,.58)),
     url("bg-wallpaper.jpg") center top / cover no-repeat;
   border:0;
   box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.09);
@@ -606,14 +610,15 @@ html[data-theme] #app::after{opacity:0;background-image:none;mask-image:none;-we
 
 /* —— 顶栏：悬浮玻璃 —— */
 html[data-theme] .bar{
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28) 70%,transparent);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
-  border-bottom:1px solid rgba(255,255,255,.35);
-  box-shadow:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(236,241,248,.50) 70%,rgba(236,241,248,.42));
+  -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(1.08);backdrop-filter:blur(28px) saturate(1.9) brightness(1.08);
+  border-bottom:1px solid rgba(255,255,255,.55);
+  box-shadow:0 8px 24px rgba(31,38,135,.08),inset 0 -1px 0 rgba(255,255,255,.35);
 }
 html[data-theme="dark"] .bar{
-  background:linear-gradient(180deg,rgba(18,20,24,.72),rgba(18,20,24,.38) 70%,transparent);
-  border-bottom:1px solid rgba(255,255,255,.10);
+  background:linear-gradient(180deg,rgba(30,32,36,.72),rgba(22,24,28,.55) 70%,rgba(22,24,28,.48));
+  border-bottom:1px solid rgba(255,255,255,.16);
+  box-shadow:0 8px 24px rgba(0,0,0,.30),inset 0 -1px 0 rgba(255,255,255,.10);
 }
 .logo{border:1px solid rgba(255,255,255,.65);border-radius:12px;background:rgba(255,255,255,.5);box-shadow:0 4px 14px rgba(31,38,135,.12);overflow:hidden}
 html[data-theme="dark"] .logo{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.08);box-shadow:0 4px 14px rgba(0,0,0,.35)}
@@ -635,16 +640,16 @@ html[data-theme="dark"] .theme-btn{border-color:rgba(255,255,255,.16);background
 
 /* —— 卡片：液态玻璃 —— */
 html[data-theme] .card{
-  background:linear-gradient(165deg,rgba(255,255,255,.62),rgba(255,255,255,.42));
-  border:1px solid rgba(255,255,255,.65);
+  background:linear-gradient(165deg,rgba(255,255,255,.48),rgba(255,255,255,.30));
+  border:1px solid rgba(255,255,255,.70);
   border-radius:24px;
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.65);
-  -webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(24px) saturate(1.9) brightness(1.06);backdrop-filter:blur(24px) saturate(1.9) brightness(1.06);
 }
 html[data-theme="dark"] .card{
-  background:linear-gradient(165deg,rgba(44,44,46,.58),rgba(28,28,30,.48));
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.10);
+  background:linear-gradient(165deg,rgba(44,44,46,.52),rgba(28,28,30,.40));
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.05);
 }
 .card.flat{box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .kicker .k{font-weight:700;letter-spacing:.02em;text-transform:none}
@@ -829,24 +834,78 @@ html[data-theme="dark"] .avatar{border-color:rgba(255,255,255,.14);background:rg
 html[data-theme] .manual .cmd{background:rgba(0,0,0,.05);border:1px solid rgba(255,255,255,.5);border-radius:12px;color:var(--ink);box-shadow:none}
 html[data-theme="dark"] .manual .cmd{background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.12)}
 
-/* —— 底部导航：悬浮液态玻璃胶囊（iOS 26 风格） —— */
+/* —— 底部导航：悬浮液态玻璃胶囊（iOS 26 风格） ——
+   上一版只有一层 rgba(255,255,255,.55) 纯色 + 24px 模糊，底下又是
+   近纯白的壁纸，模糊后什么都折射不到，看着就是一块扁平白板。
+   这一版：分层渐变底 + 28px 饱和增亮模糊 + 顶部高光 + 底部内阴影
+   + 斜向反光层（::before）+ 选中态玻璃 pill 带蓝光晕。 */
 html[data-theme] .tabbar{
   left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom));
   height:68px;padding:8px;
-  background:rgba(255,255,255,.55);
+  overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),transparent 55%),
+    linear-gradient(180deg,rgba(255,255,255,.72),rgba(233,239,249,.48) 55%,rgba(255,255,255,.62));
   border:1px solid rgba(255,255,255,.65);border-radius:34px;
-  box-shadow:0 16px 40px rgba(31,38,135,.18),inset 0 1px 0 rgba(255,255,255,.7);
-  -webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);
+  box-shadow:0 12px 32px rgba(31,38,135,.20),0 2px 8px rgba(31,38,135,.08),
+    inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.28);
+  -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(1.08);backdrop-filter:blur(28px) saturate(1.9) brightness(1.08);
 }
 html[data-theme="dark"] .tabbar{
-  background:rgba(28,28,30,.62);
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 16px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.16),transparent 55%),
+    linear-gradient(180deg,rgba(58,58,60,.72),rgba(28,28,30,.55) 55%,rgba(44,44,46,.66));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.06);
 }
-.tabbar button{color:var(--muted);font-weight:600;border-radius:999px;transition:color .25s,background .25s,transform .25s}
-.tabbar button.on{color:var(--accent);background:rgba(var(--accent-rgb),.16);border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+/* 斜向反光层：玻璃质感就靠它，按钮在它之上 */
+html[data-theme] .tabbar::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.60) 0%,rgba(255,255,255,.08) 28%,transparent 45%,rgba(255,255,255,.16) 68%,transparent 85%),
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.50),transparent 55%);
+}
+html[data-theme="dark"] .tabbar::before{
+  background:
+    linear-gradient(115deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.03) 28%,transparent 45%,rgba(255,255,255,.08) 68%,transparent 85%),
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.18),transparent 55%);
+}
+.tabbar button{position:relative;z-index:1;color:var(--muted);font-weight:600;border-radius:999px;transition:color .25s,background .25s,transform .25s,box-shadow .25s}
+.tabbar button.on{
+  /* 选中态的玻璃 pill 由 .tab-glider 提供，按钮本身只变蓝，不再画第二层底 */
+  color:var(--accent);background:transparent;border:0;box-shadow:none;
+}
 .tabbar button.on::after{display:none}
 .tabbar button:active{background:rgba(var(--accent-rgb),.12);transform:scale(.96)}
+/* —— 底栏液态玻璃滑块（iOS App Store 风格） ——
+   一个绝对定位的玻璃 pill，跟着选中按钮平滑滑动、变形：
+   transform + width 一起过渡 350ms，带弹性 cubic-bezier(.32,.72,.35,1)。
+   滑块在按钮文字/图标之下（z-index:0，按钮 z-index:1），在底栏
+   背景与反光层之上；未选中按钮保持透明，选中按钮只变蓝。 */
+.tab-glider{
+  position:absolute;top:8px;bottom:8px;left:0;z-index:0;
+  width:64px;transform:translateX(0);
+  border-radius:999px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.58));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 4px 16px rgba(0,122,255,.28);
+  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+  transition:transform .35s cubic-bezier(.32,.72,.35,1),width .35s cubic-bezier(.32,.72,.35,1),opacity .25s;
+  opacity:0;
+}
+.tab-glider.on{opacity:1}
+.tab-glider.instant{transition:none !important}
+html[data-theme="dark"] .tab-glider{
+  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.14));
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 16px rgba(10,132,255,.32);
+}
+/* lite / compat 退化：没有 blur 时滑块就是一个普通半透明蓝色 pill，不报错、不错位 */
+html.lite .tab-glider,html.compat .tab-glider{
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
+  background:rgba(var(--accent-rgb),.16);border-color:transparent;box-shadow:none;
+}
 html[data-theme] .dock{
   bottom:calc(96px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.65);border-radius:20px;
@@ -960,7 +1019,6 @@ html[data-theme="dark"] .pitem{border-color:rgba(255,255,255,.14);background:rgb
 html.lite #app::after{opacity:0}
 
 
-
 /* ── 兼容层（v1.26.0）：老 WebView 没有 backdrop-filter / dvh / inset 时的兜底 ── */
 .stage{top:0;right:0;bottom:0;left:0}
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
@@ -973,6 +1031,40 @@ html.compat .card,html.compat .bar,html.compat .tabbar{background:#ffffff}
 html[data-theme="dark"].compat .card,html[data-theme="dark"].compat .bar,html[data-theme="dark"].compat .tabbar{background:#fafaf8}
 html.compat .stage{background-image:none!important;background-color:#ffffff}
 html.nocss .card,html.nocss .bar{background:#fff!important;color:#16191e!important}
+
+/* ── 液态玻璃 · 最终层（v1.31.1） ──
+   正常模式（非 lite / 非 compat）下，底栏、顶栏、卡片的玻璃必须赢过
+   基础主题与兼容层；lite / compat 模式仍保留扁平实色兜底。
+   如果底栏在真机上还是扁平白板，先检查“流畅模式”开关是否开着：
+   html.lite 会强制 backdrop-filter:none 且底栏纯白，那是开关的本意，
+   不是皮肤失效 —— 在“更多”页把流畅模式关掉即可恢复玻璃质感。 */
+html:not(.lite):not(.compat)[data-theme] .tabbar{
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),transparent 55%),
+    linear-gradient(180deg,rgba(255,255,255,.72),rgba(233,239,249,.48) 55%,rgba(255,255,255,.62)) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(1.08) !important;
+  backdrop-filter:blur(28px) saturate(1.9) brightness(1.08) !important;
+  border:1px solid rgba(255,255,255,.65) !important;
+  box-shadow:0 12px 32px rgba(31,38,135,.20),0 2px 8px rgba(31,38,135,.08),
+    inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.28) !important;
+}
+html:not(.lite):not(.compat)[data-theme="dark"] .tabbar{
+  background:
+    radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.16),transparent 55%),
+    linear-gradient(180deg,rgba(58,58,60,.72),rgba(28,28,30,.55) 55%,rgba(44,44,46,.66)) !important;
+  border:1px solid rgba(255,255,255,.22) !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(255,255,255,.06) !important;
+}
+html:not(.lite):not(.compat)[data-theme="light"] #app{
+  background:
+    linear-gradient(180deg,rgba(233,238,246,.20),rgba(222,230,242,.32)),
+    url("bg-wallpaper.jpg") center top / cover no-repeat !important;
+}
+html:not(.lite):not(.compat)[data-theme] .card{
+  -webkit-backdrop-filter:blur(24px) saturate(1.9) brightness(1.06) !important;
+  backdrop-filter:blur(24px) saturate(1.9) brightness(1.06) !important;
+}
 </style>
 </head>
 <body>
@@ -1732,6 +1824,7 @@ html.nocss .card,html.nocss .bar{background:#fff!important;color:#16191e!importa
 </div><!-- /appscroll -->
 
 <nav class="tabbar" id="pnav" aria-label="主导航">
+  <span class="tab-glider" id="tabGlider" aria-hidden="true"></span>
   <button data-page="home" class="on" aria-label="总览" data-label="总览">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
   </button>
@@ -2946,6 +3039,28 @@ html.nocss .card,html.nocss .bar{background:#fff!important;color:#16191e!importa
   /* ---------------- 多页面 ---------------- */
   var pageCur = 'home';
 
+  /* 底栏液态玻璃滑块：跟着选中项滑动/变形，选中态的 pill 由滑块提供，按钮本身只变色 */
+  var tabGlider = null;
+  function moveGlider(instant){
+    try{
+      var nav = document.getElementById('pnav'); if (!nav) return;
+      if (!tabGlider) tabGlider = document.getElementById('tabGlider');
+      if (!tabGlider) return;
+      var btn = nav.querySelector('button.on') || nav.querySelector('[data-page="home"]');
+      if (!btn) return;
+      if (instant) tabGlider.classList.add('instant');
+      tabGlider.style.width = btn.offsetWidth + 'px';
+      tabGlider.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+      tabGlider.classList.add('on');
+      if (instant){ void tabGlider.offsetWidth; tabGlider.classList.remove('instant'); }
+    }catch(e){}
+  }
+  window.addEventListener('resize', function(){ moveGlider(true); });
+  window.addEventListener('load', function(){ moveGlider(true); });
+  if (window.ResizeObserver){ try{ new ResizeObserver(function(){ moveGlider(true); }).observe(document.getElementById('pnav')); }catch(e){} }
+  if (document.fonts && document.fonts.ready){ document.fonts.ready.then(function(){ moveGlider(true); }).catch(function(){}); }
+  setTimeout(function(){ moveGlider(true); }, 60);
+
   function showPage(name){
     pageCur = name;
     $$('.page').forEach(function(el){
@@ -2957,6 +3072,7 @@ html.nocss .card,html.nocss .bar{background:#fff!important;color:#16191e!importa
       b.classList.toggle('on', on);
       b.setAttribute('aria-current', on ? 'page' : 'false');
     });
+    moveGlider();
     var moreOn = ['dynrefresh','bypass','mem','maint'].indexOf(name) >= 0;
     if ($('moreBtn')) $('moreBtn').classList.toggle('on', moreOn);
     $$('#pageSheet .pitem').forEach(function(b){
