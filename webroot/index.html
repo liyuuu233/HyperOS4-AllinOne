@@ -591,9 +591,9 @@ html[data-theme="light"] body{
 html[data-theme="dark"] body{background:#07080a;color:var(--ink)}
 body::before{display:none}
 html[data-theme="light"] #app{
-  /* 磨砂底：白雾只压 18%~30%，壁纸纹路要透出来，玻璃才有东西可折射；再叠一层冷色雾避免刺眼纯白 */
+  /* 磨砂底（按微信参考）：白雾只压 14%~26%，壁纸纹路要透出来，整屏是雾面不是纯白 */
   background:
-    linear-gradient(180deg,rgba(233,238,246,.20),rgba(222,230,242,.32)),
+    linear-gradient(180deg,rgba(238,240,244,.14),rgba(226,230,238,.26)),
     url("bg-wallpaper.jpg") center top / cover no-repeat;
   border:0;
   box-shadow:0 40px 120px rgba(31,38,135,.22),0 0 0 1px rgba(255,255,255,.5);
@@ -640,7 +640,7 @@ html[data-theme="dark"] .theme-btn{border-color:rgba(255,255,255,.16);background
 
 /* —— 卡片：液态玻璃 —— */
 html[data-theme] .card{
-  background:linear-gradient(165deg,rgba(255,255,255,.48),rgba(255,255,255,.30));
+  background:linear-gradient(165deg,rgba(255,255,255,.44),rgba(244,244,248,.28));
   border:1px solid rgba(255,255,255,.70);
   border-radius:24px;
   box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(255,255,255,.18);
@@ -845,11 +845,11 @@ html[data-theme] .tabbar{
   overflow:hidden;
   background:
     radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),transparent 55%),
-    linear-gradient(180deg,rgba(255,255,255,.72),rgba(233,239,249,.48) 55%,rgba(255,255,255,.62));
-  border:1px solid rgba(255,255,255,.65);border-radius:34px;
-  box-shadow:0 12px 32px rgba(31,38,135,.20),0 2px 8px rgba(31,38,135,.08),
+    linear-gradient(180deg,rgba(255,255,255,.72),rgba(243,243,246,.50) 55%,rgba(255,255,255,.60));
+  border:1px solid rgba(255,255,255,.70);border-radius:34px;
+  box-shadow:0 12px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06),
     inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.28);
-  -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(1.08);backdrop-filter:blur(28px) saturate(1.9) brightness(1.08);
+  -webkit-backdrop-filter:blur(28px) saturate(1.7) brightness(1.05);backdrop-filter:blur(28px) saturate(1.7) brightness(1.05);
 }
 html[data-theme="dark"] .tabbar{
   background:
@@ -873,9 +873,10 @@ html[data-theme="dark"] .tabbar::before{
 }
 .tabbar button{position:relative;z-index:1;color:var(--muted);font-weight:600;border-radius:999px;transition:color .25s,background .25s,transform .25s,box-shadow .25s}
 .tabbar button.on{
-  /* 选中态的玻璃 pill 由 .tab-glider 提供，按钮本身只变蓝，不再画第二层底 */
-  color:var(--accent);background:transparent;border:0;box-shadow:none;
+  /* 选中态的玻璃 pill 由 .tab-glider 提供，按钮本身只变色（微信参考：选中是深色实心字/图标），不再画第二层底 */
+  color:var(--ink);background:transparent;border:0;box-shadow:none;font-weight:700;
 }
+html[data-theme="dark"] .tabbar button.on{color:#fff}
 .tabbar button.on::after{display:none}
 .tabbar button:active{background:rgba(var(--accent-rgb),.12);transform:scale(.96)}
 /* —— 底栏液态玻璃滑块（iOS App Store 风格） ——
@@ -887,24 +888,25 @@ html[data-theme="dark"] .tabbar::before{
   position:absolute;top:8px;bottom:8px;left:0;z-index:0;
   width:64px;transform:translateX(0);
   border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.58));
-  border:1px solid rgba(255,255,255,.75);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),0 4px 16px rgba(0,122,255,.28);
-  -webkit-backdrop-filter:blur(12px) saturate(1.6);backdrop-filter:blur(12px) saturate(1.6);
+  /* 微信参考：浅灰色半透明玻璃 pill，比底栏本身更实、更亮，细白边 + 顶部高光，无蓝光 */
+  background:linear-gradient(180deg,rgba(242,242,246,.92),rgba(216,216,222,.78));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.04),0 2px 10px rgba(0,0,0,.10);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);
   transition:transform .35s cubic-bezier(.32,.72,.35,1),width .35s cubic-bezier(.32,.72,.35,1),opacity .25s;
   opacity:0;
 }
 .tab-glider.on{opacity:1}
 .tab-glider.instant{transition:none !important}
 html[data-theme="dark"] .tab-glider{
-  background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.14));
-  border:1px solid rgba(255,255,255,.28);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 4px 16px rgba(10,132,255,.32);
+  background:linear-gradient(180deg,rgba(120,120,128,.42),rgba(88,88,96,.32));
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 10px rgba(0,0,0,.35);
 }
 /* lite / compat 退化：没有 blur 时滑块就是一个普通半透明蓝色 pill，不报错、不错位 */
 html.lite .tab-glider,html.compat .tab-glider{
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
-  background:rgba(var(--accent-rgb),.16);border-color:transparent;box-shadow:none;
+  background:rgba(120,120,128,.22);border-color:transparent;box-shadow:none;
 }
 html[data-theme] .dock{
   bottom:calc(96px + env(safe-area-inset-bottom));
@@ -1041,11 +1043,11 @@ html.nocss .card,html.nocss .bar{background:#fff!important;color:#16191e!importa
 html:not(.lite):not(.compat)[data-theme] .tabbar{
   background:
     radial-gradient(120% 90% at 50% 0%,rgba(255,255,255,.55),transparent 55%),
-    linear-gradient(180deg,rgba(255,255,255,.72),rgba(233,239,249,.48) 55%,rgba(255,255,255,.62)) !important;
-  -webkit-backdrop-filter:blur(28px) saturate(1.9) brightness(1.08) !important;
-  backdrop-filter:blur(28px) saturate(1.9) brightness(1.08) !important;
-  border:1px solid rgba(255,255,255,.65) !important;
-  box-shadow:0 12px 32px rgba(31,38,135,.20),0 2px 8px rgba(31,38,135,.08),
+    linear-gradient(180deg,rgba(255,255,255,.72),rgba(243,243,246,.50) 55%,rgba(255,255,255,.60)) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(1.7) brightness(1.05) !important;
+  backdrop-filter:blur(28px) saturate(1.7) brightness(1.05) !important;
+  border:1px solid rgba(255,255,255,.70) !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.14),0 2px 8px rgba(0,0,0,.06),
     inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.28) !important;
 }
 html:not(.lite):not(.compat)[data-theme="dark"] .tabbar{
@@ -1061,6 +1063,18 @@ html:not(.lite):not(.compat)[data-theme="light"] #app{
     linear-gradient(180deg,rgba(233,238,246,.20),rgba(222,230,242,.32)),
     url("bg-wallpaper.jpg") center top / cover no-repeat !important;
 }
+html:not(.lite):not(.compat)[data-theme] .tab-glider{
+  background:linear-gradient(180deg,rgba(242,242,246,.92),rgba(216,216,222,.78)) !important;
+  border:1px solid rgba(255,255,255,.85) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.04),0 2px 10px rgba(0,0,0,.10) !important;
+}
+html:not(.lite):not(.compat)[data-theme="dark"] .tab-glider{
+  background:linear-gradient(180deg,rgba(120,120,128,.42),rgba(88,88,96,.32)) !important;
+}
+html:not(.lite):not(.compat)[data-theme] .tabbar button.on{
+  color:var(--ink) !important;background:transparent !important;box-shadow:none !important;
+}
+html:not(.lite):not(.compat)[data-theme="dark"] .tabbar button.on{color:#fff !important}
 html:not(.lite):not(.compat)[data-theme] .card{
   -webkit-backdrop-filter:blur(24px) saturate(1.9) brightness(1.06) !important;
   backdrop-filter:blur(24px) saturate(1.9) brightness(1.06) !important;
@@ -3072,9 +3086,9 @@ html:not(.lite):not(.compat)[data-theme] .card{
       b.classList.toggle('on', on);
       b.setAttribute('aria-current', on ? 'page' : 'false');
     });
-    moveGlider();
     var moreOn = ['dynrefresh','bypass','mem','maint'].indexOf(name) >= 0;
     if ($('moreBtn')) $('moreBtn').classList.toggle('on', moreOn);
+    moveGlider();
     $$('#pageSheet .pitem').forEach(function(b){
       b.classList.toggle('on', b.getAttribute('data-page') === name);
     });
